@@ -1,0 +1,274 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+  <div class="main-banner">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-6 align-self-center">
+          <div class="caption header-text">
+            <h2>به فروشگاه AS خوش آمدید</h2>
+            <p>
+              محصولات اورجینال اروپایی را از ما بخواهید.
+            </p>
+            <div class="search-input">
+              <form id="search" action="#">
+                <input type="text" placeholder="نام محصول ..." id='searchText' name="searchKeyword" onkeypress="handle" />
+                <button role="button">جستجو</button>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 offset-lg-2">
+          <div class="right-image">
+            <img src="{% static 'assets/images/banner-image.jpg' %}" alt="">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="features">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-3 col-md-6">
+          <a href="#">
+            <div class="item">
+              <div class="image">
+                <img src="data:image/png;base64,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" alt="external-free-sales-vitaliy-gorbachev-fill-vitaly-gorbachev" style="max-width: 44px;">
+              </div>
+              <h4>ارسال رایگان برای سفارشات بالای 2 میلیون تومان</h4>
+            </div>
+          </a>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <a href="#">
+            <div class="item">
+              <div class="image">
+                <img src="data:image/png;base64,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" alt="guarantee" style="max-width: 44px;">
+              </div>
+              <h4>ضمانت اصالت کالا</h4>
+            </div>
+          </a>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <a href="#">
+            <div class="item">
+              <div class="image">
+                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAACXBIWXMAAAsTAAALEwEAmpwYAAAB0klEQVR4nO3XP0vDQBzG8dTFQSviJFgX30AVB0Ec3WxxcXN38h1UoSAF34hL1U3qVHUVfSMVdPAPuH1L8AI32Py7u17S/D6Q5ZLrPfc0DU0QCCGEEEJUHQUgBfhEAUgBZYYUYC4oM6QAc6UNbosU4AMFIgWUAVKAO5bW+QVegKOqFqA7rXoBP8Cq942l5ShPt+oFjID5mS8gMEXVC9C52V62TZjMNYYnUoDGZK4xPJECNCZzjeGJFKAxmWsMTwwzfACvQB+4BE6AfWCjKgXEeQeegatU7wZ4Mq0MUkAZIAW4E5QB7uz6XNw73+3PRAEjoANsAgvq2ALO1Llp+C9DU2V4S5i7Z1JAH6jHzKsD15Y3mzXDEnAT9wF5C+gDNXX+EHgCvtXxCLTVuZrDEtJmmANubRYwilpX/7Mn6WnfQtKtmFXWDMuTMuQpoKO1nqSlrj3HrjwZurYKaKrx8JaL3AFrQAMYaOMP6trwwWhTngzbtgqoq/EvbayhXb+ujX9qD0Sb8mRYjN4AgWNgB1hJLGCSLIu74jUDf0/ayEDdeuHC99r40MniRcgAtFPcqgdOFi9KBqAXs/CFs4WLlAFohU9a9XsMj6Hrb76IGYQQQoig3MYdzrs17LvaEgAAAABJRU5ErkJggg==" alt="in-transit--v1" style="max-width: 44px;">
+              </div>
+              <h4>ارسال سریع</h4>
+            </div>
+          </a>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <a href="#">
+            <div class="item">
+              <div class="image">
+                <img src="data:image/png;base64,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" alt="technical-support" style="max-width: 44px;">
+              </div>
+              <h4>پشتیبانی 24 ساعته</h4>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section trending">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-6">
+          <div class="section-heading">
+            <h6>پرطرفدار</h6>
+            <h2>محصولات منتخب شما</h2>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="main-button">
+            <a href="shop.html">مشاهده همه</a>
+          </div>
+        </div>
+        {% for adj in adjective_products %}
+        <div class="col-lg-3 col-md-6">
+          <div class="item">
+            <div class="thumb">
+              <a href="product-details.html"><img src="{{ adj.image.url }}" alt="" style="width: 100%;        /* پر کردن عرض والد */
+    height: auto;       /* حفظ نسبت تصویر */
+    max-width: 300px;   /* حداکثر عرض مشخص */
+    display: block;     /* حذف فاصله زیر تصویر */
+    margin: 0 auto;"></a>
+              <span class="price">
+                {% if adj.discount %}
+                <em>{{adj.price}}</em>
+                {{adj.price_with_discount}}</span>
+              {% else %}
+                {{adj.price}}</span>
+                {% endif %}
+            </div>
+            <div class="down-content">
+              <span class="category">{{ adj.category.name }}</span>
+              <h4>{{ adj.name }}</h4>
+              <a href="product-details.html"><i class="fa fa-shopping-bag"></i></a>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+        
+      </div>
+    </div>
+  </div>
+
+  {% comment %} <div class="section most-played">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-6">
+          <div class="section-heading">
+            <h6>بازی های برتر</h6>
+            <h2>بیشترین بازی شده</h2>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="main-button">
+            <a href="shop.html">مشاهده همه</a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6 col-sm-6">
+          <div class="item">
+            <div class="thumb">
+              <a href="product-details.html"><img src="{% static 'assets/images/top-game-01.jpg' %}" alt=""></a>
+            </div>
+            <div class="down-content">
+                <span class="category">ماجرا</span>
+                <h4>قاتلان عقیده</h4>
+                <a href="product-details.html">کاوش کنید</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6 col-sm-6">
+          <div class="item">
+            <div class="thumb">
+              <a href="product-details.html"><img src="{% static 'assets/images/top-game-02.jpg' %}" alt=""></a>
+            </div>
+            <div class="down-content">
+              <span class="category">ماجرا</span>
+              <h4>قاتلان عقیده</h4>
+              <a href="product-details.html">کاوش کنید</a>
+          </div>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6 col-sm-6">
+          <div class="item">
+            <div class="thumb">
+              <a href="product-details.html"><img src="{% static 'assets/images/top-game-03.jpg' %}" alt=""></a>
+            </div>
+            <div class="down-content">
+              <span class="category">ماجرا</span>
+              <h4>قاتلان عقیده</h4>
+              <a href="product-details.html">کاوش کنید</a>
+          </div>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6 col-sm-6">
+          <div class="item">
+            <div class="thumb">
+              <a href="product-details.html"><img src="{% static 'assets/images/top-game-04.jpg' %}" alt=""></a>
+            </div>
+            <div class="down-content">
+              <span class="category">ماجرا</span>
+              <h4>قاتلان عقیده</h4>
+              <a href="product-details.html">کاوش کنید</a>
+          </div>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6 col-sm-6">
+          <div class="item">
+            <div class="thumb">
+              <a href="product-details.html"><img src="{% static 'assets/images/top-game-05.jpg' %}" alt=""></a>
+            </div>
+            <div class="down-content">
+              <span class="category">ماجرا</span>
+              <h4>قاتلان عقیده</h4>
+              <a href="product-details.html">کاوش کنید</a>
+          </div>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6 col-sm-6">
+          <div class="item">
+            <div class="thumb">
+              <a href="product-details.html"><img src="{% static 'assets/images/top-game-06.jpg' %}" alt=""></a>
+            </div>
+            <div class="down-content">
+              <span class="category">ماجرا</span>
+              <h4>قاتلان عقیده</h4>
+              <a href="product-details.html">کاوش کنید</a>
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div> {% endcomment %}
+
+  <div class="section categories">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12 text-center">
+          <div class="section-heading">
+            <h6>دسته بندی ها</h6>
+            <h2>برترین دسته بندی ها</h2>
+          </div>
+        </div>
+        {% for categ in categories %}
+        <div class="col-lg col-sm-6 col-xs-12">
+          <div class="item">
+            <h4>{{ categ.name }}</h4>
+            <div class="thumb">
+              <a href="product-details.html"><img src="{{ categ.image.url }}" alt=""></a>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  
+  {% comment %} <div class="section cta">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-5">
+          <div class="shop">
+            <div class="row">
+              <div class="col-lg-12">
+                <div class="section-heading">
+                  <h6>فروشگاه</h6>
+                  <h2>پیش خرید کنید و بهترین <em>قیمت‌ها</em> را برای خود دریافت کنید!</h2>
+                </div>
+                <p>لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است</p>
+                <div class="main-button">
+                  <a href="shop.html">خرید</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5 offset-lg-2 align-self-end">
+          <div class="subscribe">
+            <div class="row">
+              <div class="col-lg-12">
+                <div class="section-heading">
+                  <h6>خبرنامه</h6>
+                  <h2>تا 100 دلار تخفیف بگیرید فقط خبرنامه <em>اشتراک</em> بخرید!</h2>
+                </div>
+                <div class="search-input">
+                  <form id="subscribe" action="#">
+                    <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Your email...">
+                    <button type="submit">عضویت</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div> {% endcomment %}
+{% endblock %}
