@@ -38,7 +38,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'main'
+    'main',
+    'authentication'
 ]
 
 MIDDLEWARE = [
@@ -132,3 +133,14 @@ STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')  # برای collectstatic
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+
+AUTH_USER_MODEL = 'authentication.User'  # 'myapp' نام اپلیکیشن شماست
+
+# settings.py
+AUTHENTICATION_BACKENDS = [
+    'authentication.backends.PhoneNumberBackend',
+    'django.contrib.auth.backends.ModelBackend',  # برای پشتیبانی از لاگین‌های پیش‌فرض
+]
+
+SESSION_ENGINE = 'django.contrib.sessions.backends.db'  # یا 'django.contrib.sessions.backends.cache' اگر از کش استفاده می‌کنید
+SESSION_COOKIE_AGE = 1209600

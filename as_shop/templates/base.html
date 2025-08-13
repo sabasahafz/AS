@@ -49,17 +49,32 @@ https://persian-theme.com
                 <nav class="main-nav">
                     <!-- ***** Logo Start ***** -->
                     <a href="index.html" class="logo">
-                        <img src="{% static 'assets/images/logo.pn' %}" alt="" style="width: 158px;">
+                        <img src="{% static 'assets/images/logo.png' %}" alt="" style="width: 158px;">
                     </a>
                     <!-- ***** Logo End ***** -->
                     <!-- ***** Menu Start ***** -->
                     <ul class="nav">
-                      <li><a href="index.html" class="active">خانه</a></li>
-                      <li><a href="shop.html">فروشگاه</a></li>
-                      <li><a href="product-details.html">جزئیات محصول</a></li>
-                      <li><a href="contact.html">تماس با ما</a></li>
-                      <li><a href="#">ورود</a></li>
-                  </ul>   
+                      <li><a href="{% url 'home' %}" class="active">خانه</a></li>
+                      <li><a href="{% url 'products' %}">فروشگاه</a></li>
+                      {% comment %} <li><a href="product-details.html">جزئیات محصول</a></li> {% endcomment %}
+                      <li><a href="{% url 'contact' %}">تماس با ما</a></li>
+                      {% if user.is_authenticated %}
+                          <li>
+                              <a href="{% url 'account' %}" style="display: flex; align-items: center; gap: 6px;">
+                                  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAB+klEQVR4nMWVP09TURjG2xqYxIWVSlqdCTrwIfgORRi0/HFgAVmKwMAAO22KhERr3CxgBIEwssEXYEfbDnwAjPzIGx7I6ck5txAH3uQk9z73ef/e55yTSj22Af3ANFAB9oA6sAmMAy/+J/Br4Ai44sZ+Ayda9nxrP4GhhwROA8vAP6ABzAC5AC8PzAJNceeBTKfgGaCmymwkT+9RUA+wLh/zTSeRF0ScCXQ1CnwDdoAJoMvjzMl3KRZ8SK1WAl1ty/lMy+wgkGRdMQZDCfY087axAG8UcMLBJoUVPe4zoAXs+8FzodHo22erOoBbJ1sBfE7Ky7qgzZSIWmoPTPBSsaZcsAqc+2R9G5HDpINNCRuL+DTa/iXw3TZQhJzW7vV/cj0mSeDU1OYCP2IJnCTWyVcFHkvSu3Z7W4I12/4BYi+waqoADr1l2IpxAn5/gLILvFfbeQd7olYvgeNAAsP+qtpM4Cff/TMDs5LWrIMNi1hIGEVBnOGATPt88r4Orh69fwIugO6EBN3ibHgbbTdEHtQ2r+r9LfAuFtwbb9EpymIMxMiLavlDp8C+OYddKdVBjl9ErN6OK8k0FqscHSvx49pJ8lGtNq2b0NVomKpuiVvqGNwL8Ar45VyNpm2TpEnXns1MLbvRmd8z0XOdPXbD2WVjq6wju12Kj2HXgmxtrPKyKSoAAAAASUVORK5CYII="
+                                       alt="حساب کاربری"
+                                       style="width: 30px; height: 30px;">
+                                  حساب کاربری
+                              </a>
+                          </li>
+                      {% else %}
+                          <li><a href="{% url 'register' %}">
+                            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAACXBIWXMAAAsTAAALEwEAmpwYAAABnElEQVR4nO3Wz0qVQRzG8WOkuY1aWZDdQgWCtssKKlpG0ao/kLj2AtRdRK4FQbRteQiiVYG7ys2p6M8dGJRBXYDwkcE5MAzH8857OLnpPPBuhnme7/z5zczbaAw0UCJcxCJeYwvv8DK2XcBQo5/CTXxWrU+42g/gMTxTXysY6RU6is0OoTt4jsdYwgv86dDvbU9wrGdBP3GvUxiG8Qi/8pnXhd7IAr7gVIHvDL5l3vI9x9fEGGYxVsM7HrcjLbihEuNENuL7sf02fuBWQcZMlnG+tJKPJ9+R2D4XQ3ZxpyJjBH8T8GIV9CQuYbrDdwWtBH63ImsjAW9063g0LmWpAnyqS97TpO/7KvD2oYODcKKPS90sWup/XFwL3fofdJweJMdpu/A4zWYZ5yrB0RhuqrZ2Sm6txHsWvxN/q/i5xLVsxOEmO10I/Z55L5cOuh2ymgWEq/NhqIED9nQ2m2nQci1oUmRvsqD20oen8El8FptZIbUVvMONXmQfvqa+lnuGpsJ1fCwAtmrvaYkwiXm8wof4s9eMbWVHZqD/RnvB42To/gBcmAAAAABJRU5ErkJggg==" 
+                              alt="ورود"
+                              style="width: 30px; height: 30px;">
+                            ورود</a></li>
+                      {% endif %}
+                    </ul>   
                     <a class='menu-trigger'>
                         <span>منو</span>
                     </a>

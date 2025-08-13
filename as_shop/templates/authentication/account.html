@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<style>
+      .header-sticky{
+    background-color : #d600c4;
+    position: fixed;          /* بچسبه به بالا */
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999;
+    padding-top: 1%;
+    padding-bottom: 1%;
+  }
+    .account-page {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: calc(100vh - var(--header-height) - var(--footer-height));
+        padding: var(--header-height) 15px var(--footer-height);
+        background-color: #f9f9f9;
+        box-sizing: border-box;
+    }
+
+    .account-box {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        max-width: 800px;
+        width: 100%;
+        padding: 20px;
+    }
+
+    .phone-number {
+        font-size: 18px;
+        font-weight: bold;
+        margin-bottom: 10px;
+        text-align: center;
+    }
+
+    .divider {
+        height: 1px;
+        background-color: #ddd;
+        margin-bottom: 20px;
+    }
+
+    .account-content {
+        display: flex;
+        gap: 20px;
+    }
+
+    .menu {
+        width: 150px;
+        border-right: 1px solid #eee;
+    }
+
+    .menu-item {
+    display: flex; /* آیکون و متن در یک خط مرتب می‌شوند */
+    align-items: center; /* متن و آیکون وسط‌چین عمودی می‌شوند */
+    gap: 8px; /* فاصله بین آیکون و متن */
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+}
+
+.menu-item img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain; /* از کشیدگی تصویر جلوگیری می‌کند */
+}
+
+    
+    .menu-item:hover,
+    .menu-item.active {
+        background-color: #f0f0f0;
+        font-weight: bold;
+    }
+
+    .details {
+        flex: 1;
+    }
+
+    .details-section {
+        display: none;
+    }
+
+    .details-section.active {
+        display: block;
+    }
+
+    /* ریسپانسیو برای موبایل */
+    @media (max-width: 768px) {
+        .account-content {
+            flex-direction: column;
+        }
+        .menu {
+            width: 100%;
+            border-right: none;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-around;
+        }
+        .menu-item {
+            flex: 1;
+            text-align: center;
+        }
+        
+    }
+</style>
+
+<div class="account-page">
+    <div class="account-box">
+        <div class="menu-item phone-number"> 
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAs0lEQVR4nO2VwQkCMRBFhxnsYbcAbcAyBC3BDlwsxxZEi9BLZiDIXrSTPX9J9LBgTOLNw374EMKbB7lMiBIB+RYzXWZLvk3NfgSse7DeIDpA7JCuDpFh15WFYg8QGKxnkJuDbQs2D9FVPJMtwHYCHSWwVBSy+ZdYNxC7R9m44U7cesxmUwX9wmIS5jIJ05mE/ynsw2oqcmF9sfUVQteB9fJ9ub7LdgXbru4pZE35C7AmNfwEPM/g/6D1es4AAAAASUVORK5CYII=" >
+             09123456789</div>
+        <div class="divider"></div>
+        <div class="account-content">
+            <div class="menu">
+                <div class="menu-item active" data-target="cart">
+                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAAsTAAALEwEAmpwYAAAByElEQVR4nK2Uv0scURDHnzO7EG39kTQqYukPlCRIakEbSWMhCoJgpaiIMYVimkRQgoVdCFgcWiVRDwQVtBDFu51Z1h9/hP/HN+zbzbk5vb29kAcD77397mdmdmfGwPX7wfINrN+tkX6CuW02/7pAOgPSG7jy2hrJJEgun+gc/y1IxmG8l3C8AZA/BlNoyehEjmCCztKZZRMsP0CyDJI7sOyB5CNIA7jalyXqeZBM2725bQbpVemZCdzS3tUukO5XB7peL1h3I0ChHSQnz+pM0AaS0+pAAwpTS0R8BtbhpxrNg73RGN4A1+9OSzsPIx1xlC32xzn6Ljr/5KgyZP1R78+CdCEFKIsgnXqMyG8FSSG+PwPpWpn+GiZoqgyM6jP3d5oXL8C6DdbBMm03SA4qwhLf6CZV9EfLsgXWkYz1WGhPd3zhgPQ+WU4pQP0Qdk56dN57sH6tCrNiR9+AdaeK0zzcYk82oC0PfbAtVtHkPBMsEcFx2BE1vZS2QLoEkjnzvxaMNtrUWHKlmZk0khWYYn1tUJJDOwtJf9lOCeemBcpnaySrtQIPQDphgSxD8d1qDPwSRllr2q/AshHOSBjURXfFeptuWcq/AUGRO/rfCGcWAAAAAElFTkSuQmCC" alt="سبد خرید">سبد خرید
+                </div>
+                <div class="menu-item" data-target="orders">
+                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAAsTAAALEwEAmpwYAAACNElEQVR4nL1UTYhNYRj+vO+52NgMJSsWJLNQrIiUFBZMUkR+NmNlZxQSYjNMEhZcReQvNfkNJcr4ved5z70MNUV2FlKykv2j7z0nM/fOMd2hnDr1fee83/M9z/P+hPC/HoZ+pWAXxV5ScIshnfNvgGpXqNZHybYyqS+hGBjQyUD5CzCso9pFCrZR7Yh/E7tHQTfVjo8fUHCfIZ1FxTGqrSgYX2YlnU+xBsPrmW2AWA/FnlLtBhXfKDhEwXMqzlPtJBWfi/1Xqh2mZDujx2EMwAcM2VxWagspGKSmXbnEbD0TW0bFB4bGNCo+Uuwmxe5EtmEMmfVoeMwmFdWSCx8WcU+oWEm1C74O6fQ/MXzTZsKqzlhQo9hBim0cHRReTaHgWVuAYrsptsWTo1hOxZkSQHRScc3XiS2mWOoWKE5Q7IXXZKh15AyztZ4UxXVWsgWlPlJtFdV6cwYwhsYMhoHJFGxnGJpItQ1UO5dfns5zMMEeCjaX+kixHbEMCsDB2HbNCmxqPJivP01yBXli+ih2YJSPsRuotqYA3xt9YeCEHGAgoVo/Jd00TABvIysKHjFJl1JxtjVzl2IXjNgfpeK0DwjFVQr2NyuKMmsdFHvvlgjqoSyghfUpL+YWsOLCKhMscobBmTb7WFaDUXKU0/q9iO/xKRQ9VFvd5KMfbLOohxmmXe674DYFQxS7+9tH70+xx+MC9NKxLz5MxPZR7UdsxeJnbTYV373y23/fUfEzHxDoHunfL7tSw+1MbYIBAAAAAElFTkSuQmCC" alt="سفارشات">
+                    سفارشات</div>
+                <div class="menu-item" data-target="addresses">
+                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAACXBIWXMAAAsTAAALEwEAmpwYAAAErUlEQVR4nO1YTYwVRRAuumckAoIajfzE4EWJQjT+XPyB6HmRH/8OeuOkMd6WJV4wsrDGxMRgTIQE9L6YGDVeRHxBdt9UPSfuHjCra6IiJP4BURbUjWHLTHftDG/f/L+Z3RdDJZ28vO766qvu6qqeArgq/3NhaK1jRbtY4WescYI1XpQxwQqPssIBBroDelXYoQdY0THWxLlG4KiL90OvCIPvsqa3WeOMkDzHmg6x9raY04HxpXa01rHGrazpsKxhq4NvMTScBXbixA2s6HMhdYk1DjLg8mw9XM4a97Kmv8LTgbHr54d1BxnfvSKUzgShVRjDxXtY04/izHGGk9fUwzaNhAkncxI/MYysLo0DI6tZ02nB2l8tyzwX28b3JXZb93aN5zbvs2GGl4Pf1bDMYzgMKRysDFPTPgmxo1Vhphs02UeyU8rFZk2brcNBDaEp+d2XjOuvYE3nDTZ4t9fmQGgwKHbWkcOJa2xGSqghyafIGt+TU9lZmwOhsaA6W0Jb48nQZpn/hxX2M/irzFC40/xn52JPhjVtt47Qp/U7ovFbe/zxz4ywrijs75zDASF6LD1s8Zs6uLcbC+LdONJYlj5PKzuJ0koJsQuxutBYJvNTdXCfS9RWY2hemzB/wc77qzqJNtcI0T9jdWF86ewroQ7uc4mesURH16am5pgLGyaKxNDybhNHT9fBfQ4ZPJ5+YbHviss+YCp3MIwTOJ2u23pcHG3U74jG/UJmb8qawXLpl4Zk3Zu1ORAZ854UY1+nr8M+CbOpPAVRdCYEe3vlxBOe4DZE3NaGynBd7245sWmGkeuqwk03qugT2blXK8PUuEeSxMdVYWYbVfSMODLJwKprPGDFmr4TzKerYZnL8ORi1vSLNext6RrPfgIHYfVzgF0Ny7zGFb4sqfJEBVijgrWrGnbFL/0fhoBDD5bGcb58eLba84J9t2t8Q3byg9IYCj8SR16vll0REvbtFHyizrDTeqiwvuM9EnZgYt5m8yrRJyohAy8qdTc07qmPYU4JipfJNoZQ64ncehqfkpD6NU8vbF6EFb0Q1ZXs9Cnpe1JO8nnoFWFoOKzwZN4wCR+VgU7d7VIGXsSavk9vRnuPtl9c0+uaZpfWJ+K6rQ32rWbWPtaehnEm5dV8qugdFGDcmKOj3rajrOnd6OIP65jNUdEFp0PR/8OaFY1n2nNwY3FHNB0QgH25daB5I2v8TZx8sWNe0Uuyu2cZ/JsKcBkSLgeK+ABBMzls/aeESayuoueiSt26NcIcXRt+zyt6thCmS+ujpmCBRjdr3Ca7OlbEYKiv6H0h/IUJGxNSs20i+rAcJo6l9dOSiBxJ6k3l0oevbjb1wWLsZoWvCInfGbxbSmEq7JdTGc5JwvRg/zadcWiuKWO0rWuo6V8ZXX3CsnkO4WXDDfwV2QoKd6S1bEomjOA03ukaT4Wtph3VLs7CAn9J0KQwA/wlXeOpnJtc+PjyGAfvzmBUg+XnC3vbMTceH4EeFc6TiKLqitugR4WzSgMD3iUX8/y8NwAKF2s8m9hXY42viSMHoceFNR0UrkNxL90fMh9tPTfwVFtfjR3atPCkSg6HNi1AUFwVyJL/APgwwvfmN3h/AAAAAElFTkSuQmCC" alt="addresses">
+                    آدرس‌ها</div>
+            </div>
+            <div class="details">
+                <div id="cart" class="details-section active">
+                    <h3>سبد خرید</h3>
+                    <p>اینجا محصولات سبد خرید نمایش داده می‌شود.</p>
+                </div>
+                <div id="orders" class="details-section">
+                    <h3>سفارشات</h3>
+                    <p>اینجا لیست سفارشات نمایش داده می‌شود.</p>
+                </div>
+                <div id="addresses" class="details-section">
+                    <h3>آدرس‌ها</h3>
+                    <p>اینجا آدرس‌های ثبت شده نمایش داده می‌شود.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // گرفتن ارتفاع واقعی هدر و فوتر و ست کردن به CSS variable
+    window.addEventListener('load', () => {
+        const header = document.querySelector('header');
+        const footer = document.querySelector('footer');
+        const root = document.documentElement;
+
+        root.style.setProperty('--header-height', (header ? header.offsetHeight : 0) + 'px');
+        root.style.setProperty('--footer-height', (footer ? footer.offsetHeight : 0) + 'px');
+    });
+
+    // تغییر تب‌ها
+    const menuItems = document.querySelectorAll('.menu-item');
+    const sections = document.querySelectorAll('.details-section');
+
+    menuItems.forEach(item => {
+        item.addEventListener('click', () => {
+            menuItems.forEach(i => i.classList.remove('active'));
+            item.classList.add('active');
+
+            const target = item.getAttribute('data-target');
+            sections.forEach(section => {
+                section.classList.remove('active');
+                if (section.id === target) {
+                    section.classList.add('active');
+                }
+            });
+        });
+    });
+</script>
+
+{% endblock %}

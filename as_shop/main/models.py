@@ -18,3 +18,4 @@ class Products(models.Model):
     price_with_discount = models.IntegerField(null=True,default=None)
     def __str__(self):
         return self.name
+    

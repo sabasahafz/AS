@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<style>
+  .header-sticky{
+    background-color : #d600c4;
+    position: fixed;          /* بچسبه به بالا */
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999;
+    padding-top: 1%;
+    padding-bottom: 1%;
+  }
+.verify-otp-div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f9f9f9;
+}
+
+.verify-otp-div .container {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    width: 400px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 14px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+    border-color: #ff79d7;
+    outline: none;
+}
+
+.error {
+    color: red;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+button {
+    background-color: #ff79d7;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 14px;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 10px;
+}
+
+button:hover {
+    background-color: #ff4fc5;
+}
+
+
+</style>
+
+<div class="verify-otp-div">
+  <div class="container">
+    <form method="post">
+      {% csrf_token %}
+
+      <div class="form-group">
+        <label for="{{ form.code.id_for_label }}">{{ form.code.label }}</label>
+        {{ form.code }}
+        {% if form.code.errors %}
+          <div class="error">{{ form.code.errors.0 }}</div>
+        {% endif %}
+      </div>
+
+      <button type="submit">تایید</button>
+    </form>
+  </div>
+</div>
+
+{% endblock %}
